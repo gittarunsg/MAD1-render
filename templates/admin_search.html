@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Search - Admin{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-4">Search Results for "{{ query }}"</h2>
+<div class="row g-4">
+    <div class="col-md-4"><div class="card"><div class="card-header fw-bold">Students ({{ students|length }})</div>
+        <ul class="list-group list-group-flush">
+            {% for s in students %}<li class="list-group-item">{{ s.username }} ({{ s.email }})</li>
+            {% else %}<li class="list-group-item text-muted">None</li>{% endfor %}
+        </ul>
+    </div></div>
+    <div class="col-md-4"><div class="card"><div class="card-header fw-bold">Examiners ({{ examiners|length }})</div>
+        <ul class="list-group list-group-flush">
+            {% for ex in examiners %}<li class="list-group-item">{{ ex.username }} - {{ ex.status }}</li>
+            {% else %}<li class="list-group-item text-muted">None</li>{% endfor %}
+        </ul>
+    </div></div>
+    <div class="col-md-4"><div class="card"><div class="card-header fw-bold">Examinations ({{ exams|length }})</div>
+        <ul class="list-group list-group-flush">
+            {% for e in exams %}<li class="list-group-item"><a href="{{ url_for('admin_exam_detail', id=e.id) }}">{{ e.exam_name }}</a></li>
+            {% else %}<li class="list-group-item text-muted">None</li>{% endfor %}
+        </ul>
+    </div></div>
+</div>
+{% endblock %}

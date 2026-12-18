@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}My Results - Student{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-4">My Examination Results</h2>
+<div class="card">
+    <table class="table mb-0">
+        <thead><tr><th>Examination</th><th>Examiner</th><th>Score</th><th>Evaluated On</th><th class="text-end">Details</th></tr></thead>
+        <tbody>
+            {% for ev in evaluations %}
+            <tr>
+                <td>{{ ev.booking.slot.examination.exam_name }}</td>
+                <td>{{ ev.examiner.username }}</td>
+                <td><strong>{{ ev.total_marks }}</strong> / {{ ev.booking.slot.examination.max_marks }}</td>
+                <td>{{ ev.evaluated_at.strftime('%d-%b-%Y') }}</td>
+                <td class="text-end"><a href="{{ url_for('student_scorecard', id=ev.id) }}" class="btn btn-sm btn-primary">View Scorecard</a></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-center text-muted py-4">No results published yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

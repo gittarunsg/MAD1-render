@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Available Exams - Student{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-3">Available Examinations</h2>
+
+<form method="GET" action="{{ url_for('student_exams') }}" class="row g-2 mb-4">
+    <div class="col-md-5"><input type="text" class="form-control" name="q" value="{{ query_text }}"></div>
+    <div class="col-md-4">
+        <select class="form-select" name="course_id">
+            <option value="">All Courses</option>
+            {% for c in courses %}<option value="{{ c.id }}" {% if selected_course == c.id|string %}selected{% endif %}>{{ c.course_code }} - {{ c.course_name }}</option>{% endfor %}
+        </select>
+    </div>
+    <div class="col-md-3"><button type="submit" class="btn btn-primary w-100">Filter</button></div>
+</form>
+
+<div class="row g-3">
+    {% for e in available_exams %}
+    <div class="col-md-4">
+        <div class="card p-3 h-100">
+            <h5>{{ e.exam_name }}</h5>
+            <p class="small text-muted mb-2">{{ e.course.course_code }} &bull; {{ e.exam_type }} &bull; {{ e.duration }} mins</p>
+            <p class="small mb-3">Booking closes: <strong>{{ e.slot_booking_end_date }}</strong></p>
+            {% if e.id in booked_exam_ids %}
+                <span class="badge bg-success p-2">Already Booked</span>
+            {% else %}
+                <a href="{{ url_for('student_exam_slots', id=e.id) }}" class="btn btn-primary btn-sm mt-auto">View Slots & Book</a>
+            {% endif %}
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12 text-center text-muted py-4">No examinations open for booking.</div>
+    {% endfor %}
+</div>
+{% endblock %}

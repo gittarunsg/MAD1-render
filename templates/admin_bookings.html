@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}All Bookings - Admin{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-4">All Student Bookings</h2>
+<div class="card">
+    <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+            <tr><th>ID</th><th>Student</th><th>Examination</th><th>Slot Date & Time</th><th>Status</th><th class="text-end">Reschedule</th></tr>
+        </thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td>#{{ b.id }}</td>
+                <td>{{ b.student.username }}</td>
+                <td>{{ b.slot.examination.exam_name }}</td>
+                <td>{{ b.slot.date }} {{ b.slot.start_time.strftime('%H:%M') }}</td>
+                <td><span class="badge bg-success">{{ b.status }}</span></td>
+                <td class="text-end">
+                    <form method="POST" action="{{ url_for('admin_bookings') }}" class="d-inline-flex gap-1">
+                        <input type="hidden" name="booking_id" value="{{ b.id }}">
+                        <select name="new_slot_id" class="form-select form-select-sm" style="width:auto;" required>
+                            <option value="">Select Slot</option>
+                            {% for s in available_slots %}
+                                {% if s.examination_id == b.slot.examination_id and s.id != b.slot_id %}
+                                <option value="{{ s.id }}">{{ s.date }} {{ s.start_time.strftime('%H:%M') }} ({{ s.examiner.username }})</option>
+                                {% endif %}
+                            {% endfor %}
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-outline-warning">Reschedule</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-center text-muted py-4">No bookings found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

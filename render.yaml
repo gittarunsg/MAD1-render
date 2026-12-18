@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: mad1-examination-portal
+    runtime: python
+    plan: free
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: python -m gunicorn --bind 0.0.0.0:$PORT --workers 1 wsgi:app
+    healthCheckPath: /login
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false

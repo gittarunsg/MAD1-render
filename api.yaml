@@ -1,0 +1,50 @@
+openapi: 3.0.0
+info:
+  title: Examination Management Portal (EMP) API
+  version: "1.0.0"
+  description: REST API endpoints for viewing portal statistics and examinations.
+
+paths:
+  /api/stats:
+    get:
+      summary: Get portal summary statistics
+      responses:
+        "200":
+          description: Summary counts of courses, examinations, slots, and bookings
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  courses:
+                    type: integer
+                  examinations:
+                    type: integer
+                  slots:
+                    type: integer
+                  bookings:
+                    type: integer
+
+  /api/examinations:
+    get:
+      summary: List all examinations
+      responses:
+        "200":
+          description: JSON array of examinations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    course:
+                      type: string
+                    type:
+                      type: string
+                    status:
+                      type: string

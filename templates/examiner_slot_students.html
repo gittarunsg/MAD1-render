@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Slot Students - Examiner{% endblock %}
+{% block content %}
+<a href="{{ url_for('examiner_slots') }}" class="btn btn-sm btn-outline-secondary mb-3">&larr; Back to Slots</a>
+<h2 class="fw-bold mb-3">Booked Students - Slot #{{ slot.id }}</h2>
+<div class="card">
+    <table class="table mb-0">
+        <thead><tr><th>Booking ID</th><th>Student</th><th>Email</th><th>Status</th><th>Score</th><th class="text-end">Action</th></tr></thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td>#{{ b.id }}</td>
+                <td>{{ b.student.username }}</td>
+                <td>{{ b.student.email }}</td>
+                <td>{{ b.status }}</td>
+                <td>{{ b.evaluation.total_marks if b.evaluation else '-' }}</td>
+                <td class="text-end">
+                    <a href="{{ url_for('examiner_evaluate', booking_id=b.id) }}" class="btn btn-sm btn-primary">
+                        {{ 'Edit Evaluation' if b.evaluation else 'Evaluate' }}
+                    </a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-center text-muted py-4">No students booked in this slot.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

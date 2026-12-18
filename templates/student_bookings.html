@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}My Bookings - Student{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-4">My Booking History</h2>
+<div class="card">
+    <table class="table mb-0">
+        <thead><tr><th>ID</th><th>Examination</th><th>Examiner</th><th>Date & Time</th><th>Status</th><th class="text-end">Action</th></tr></thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td>#{{ b.id }}</td>
+                <td>{{ b.slot.examination.exam_name }}</td>
+                <td>{{ b.slot.examiner.username }}</td>
+                <td>{{ b.slot.date }} {{ b.slot.start_time.strftime('%H:%M') }}</td>
+                <td><span class="badge bg-{{ 'success' if b.status == 'Booked' else 'secondary' }}">{{ b.status }}</span></td>
+                <td class="text-end">
+                    {% if b.status == 'Booked' and today <= b.slot.examination.slot_booking_end_date %}
+                    <form method="POST" action="{{ url_for('student_cancel_booking', id=b.id) }}" onsubmit="return confirm('Cancel booking?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+                    </form>
+                    {% elif b.status == 'Completed' and b.evaluation %}
+                    <a href="{{ url_for('student_scorecard', id=b.evaluation.id) }}" class="btn btn-sm btn-outline-primary">Scorecard</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-center text-muted py-4">No bookings yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

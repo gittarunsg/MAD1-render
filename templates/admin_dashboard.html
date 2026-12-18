@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - EMP{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Admin Dashboard</h2>
+    <div>
+        <a href="{{ url_for('admin_courses') }}" class="btn btn-outline-primary btn-sm">Add / Manage Courses</a>
+        <a href="{{ url_for('admin_examiners') }}" class="btn btn-outline-info btn-sm">Add / Manage Examiners</a>
+        <a href="{{ url_for('admin_examinations') }}" class="btn btn-primary btn-sm">New Examination</a>
+    </div>
+</div>
+
+{% if pending_examiners_count > 0 %}
+<div class="alert alert-warning d-flex justify-content-between align-items-center">
+    <span><strong>{{ pending_examiners_count }}</strong> examiner(s) waiting for approval.</span>
+    <a href="{{ url_for('admin_examiners') }}" class="btn btn-warning btn-sm">Review</a>
+</div>
+{% endif %}
+
+<div class="row g-3 mb-4 text-center">
+    <div class="col-md-2 col-6"><div class="card p-3"><small class="text-muted">Courses</small><h3>{{ total_courses }}</h3></div></div>
+    <div class="col-md-2 col-6"><div class="card p-3"><small class="text-muted">Examinations</small><h3>{{ total_exams }}</h3></div></div>
+    <div class="col-md-2 col-6"><div class="card p-3"><small class="text-muted">Examiners</small><h3>{{ total_examiners }}</h3></div></div>
+    <div class="col-md-2 col-6"><div class="card p-3"><small class="text-muted">Students</small><h3>{{ total_students }}</h3></div></div>
+    <div class="col-md-2 col-6"><div class="card p-3"><small class="text-muted">Slots</small><h3>{{ total_slots }}</h3></div></div>
+    <div class="col-md-2 col-6"><div class="card p-3"><small class="text-muted">Bookings</small><h3>{{ total_bookings }}</h3></div></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header fw-bold">Recent Examinations</div>
+            <table class="table table-hover mb-0">
+                <thead><tr><th>Name</th><th>Course</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                    {% for e in recent_exams %}
+                    <tr>
+                        <td>{{ e.exam_name }}</td>
+                        <td>{{ e.course.course_code }}</td>
+                        <td><span class="badge bg-secondary">{{ e.status }}</span></td>
+                        <td class="text-end"><a href="{{ url_for('admin_exam_detail', id=e.id) }}" class="btn btn-sm btn-outline-primary">Manage</a></td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4" class="text-center text-muted py-3">No examinations yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header fw-bold">Recent Bookings</div>
+            <table class="table table-hover mb-0">
+                <thead><tr><th>ID</th><th>Student</th><th>Status</th></tr></thead>
+                <tbody>
+                    {% for b in recent_bookings %}
+                    <tr>
+                        <td>#{{ b.id }}</td>
+                        <td>{{ b.student.username }}</td>
+                        <td><span class="badge bg-success">{{ b.status }}</span></td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="3" class="text-center text-muted py-3">No bookings yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
